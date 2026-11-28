@@ -1,4 +1,4 @@
-# 🧠 Read The Room
+#  Read The Room
 
 *It's not always about what you say, sometimes it's about how you say it.*
 
@@ -8,14 +8,14 @@ The idea is pretty simple: you give it a piece of text, and it tries to figure o
 
 I'm using NLP and a RoBERTa model to make this happen, with Django handling the web application.
 
-## ✨ What does it do?
+##  What does it do?
 
 - Takes text as input.
 - Analyzes its sentiment.
 - Classifies it as Positive, Negative, or Neutral.
 - Uses a RoBERTa-based model for sentiment classification.
 
-## 🛠️ What I'm using
+## What I'm using
 
 - **Python** – because that's where most of my AI/ML experiments begin.
 - **Django** – for building the web application.
@@ -23,7 +23,7 @@ I'm using NLP and a RoBERTa model to make this happen, with Django handling the 
 - **RoBERTa** – the model doing the sentiment classification.
 - **Hugging Face Transformers** – for working with the model.
 
-## 🚀 Running it locally
+##  Running it locally
 
 Want to try it out? Here's how to get it running.
 
@@ -71,13 +71,13 @@ python manage.py runserver
 
 Now head over to `http://127.0.0.1:8000/` and check it out!
 
-## 🧪 Why did I make this?
+##  Why did I make this?
 
 Well, this actually started as an assignment for my NLP class. I wanted to try building something with the concepts we were learning instead of just keeping everything limited to theory.
 
 And that's pretty much how Read The Room happened. It was a chance to experiment with NLP, work with a pre-trained model, and get a little hands-on experience with Django.
 
-## 🔮 What's next?
+##  What's next?
 
 There are still things I'd love to experiment with:
 
@@ -88,7 +88,7 @@ There are still things I'd love to experiment with:
 
 Basically, there's still a lot to learn and experiment with.
 
-## 👩‍💻 A little about me
+##  A little about me
 
 I'm Sejal, a BTech AI/ML student who's constantly learning, experimenting, breaking things, and occasionally figuring out how to fix them.
 
