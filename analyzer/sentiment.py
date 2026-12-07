@@ -1,12 +1,14 @@
-from transformers import pipeline
-
 _classifier = None
 
 
 def get_classifier():
-    # Load the model only once, the first time it's needed
+    # Load the model only once, the first time it's needed.
+    # The heavy transformers import lives here so Django commands
+    # like migrate/runserver start fast.
     global _classifier
     if _classifier is None:
+        from transformers import pipeline
+
         _classifier = pipeline(
             "sentiment-analysis",
             model="cardiffnlp/twitter-roberta-base-sentiment-latest",
