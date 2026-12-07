@@ -1,4 +1,18 @@
-venv/
+# Python
 __pycache__/
-README.md
+*.py[cod]
+venv/
+.venv/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+
+# Secrets
 .env
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
