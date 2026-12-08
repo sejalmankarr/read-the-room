@@ -39,7 +39,7 @@ class IndexViewTests(TestCase):
     def test_model_failure_shows_friendly_error(self, mock_analyze):
         response = self.client.post(reverse("index"), {"text": "hello"})
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "couldn't run")
+        self.assertContains(response, "couldn&#x27;t run")  
         self.assertEqual(Analysis.objects.count(), 0)
 
 
@@ -51,4 +51,4 @@ class HistoryViewTests(TestCase):
 
     def test_history_empty_state(self):
         response = self.client.get(reverse("history"))
-        self.assertContains(response, "No analyses yet")
+        self.assertContains(response, "No analyses yet")    

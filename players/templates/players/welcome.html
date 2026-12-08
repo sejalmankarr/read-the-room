@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win win--pink">
+    <div class="win-bar"><span class="win-title">welcome.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <h1 class="h1">Read The Room</h1>
+      <p class="sub">Can you read the vibe better than an AI? Pick a player name and jump in. No email, no password.</p>
+      <div class="vibe-row" aria-hidden="true">😊 😠 😢 ❤️</div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <label class="label" for="{{ form.name.id_for_label }}">Player name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+        <div class="form-row">
+          <span class="counter">2 to 20 characters</span>
+          <button type="submit" class="btn btn--hot">Start playing</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="win win--lilac">
+    <div class="win-bar"><span class="win-title">readme.txt</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <p class="fine-print">Your progress is saved on our server but linked to <strong>this browser</strong>. If you clear your cookies, use another browser or device, or stay away for about 90 days, you'll start over. There is no cross-device sync.</p>
+      <p class="fine-print">We only store your player name and your game stats. Your name shows on the public leaderboard, so don't use your real name.</p>
+    </div>
+  </section>
+{% endblock %}

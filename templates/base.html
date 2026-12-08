@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Read The Room{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/retro.css' %}">
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="taskbar">
+    <a class="brand" href="{% url 'welcome' %}">Read<b>The</b>Room</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Analyzer</a>
+      <a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>History</a>
+      {% if player %}
+        <a href="{% url 'profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>Lv {{ player.level }} · {{ player.name|truncatechars:14 }}</a>
+      {% else %}
+        <a href="{% url 'welcome' %}"{% if request.resolver_match.url_name == 'welcome' %} aria-current="page"{% endif %}>Play</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="desktop{% block desktop_class %}{% endblock %}">
+    {% if messages %}
+      <div class="flashes" role="status">
+        {% for m in messages %}<div class="flash flash--{{ m.level_tag }}">{{ m.message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{% static 'js/retro.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

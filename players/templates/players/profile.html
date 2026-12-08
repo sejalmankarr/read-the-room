@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ player.name }} | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win win--blue">
+    <div class="win-bar"><span class="win-title">player.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <span class="level-chip">LEVEL {{ player.level }}</span>
+      <h1 class="h1 player-name">{{ player.name }}</h1>
+      <div class="meter" role="img" aria-label="{{ player.xp_into_level }} of {{ player.xp_for_next_level }} XP to the next level">
+        <div class="meter-fill" data-fill="{{ player.level_progress_pct }}"></div>
+      </div>
+      <div class="meter-label"><span>{{ player.xp_into_level }} / {{ player.xp_for_next_level }} XP</span><span>to level {{ player.level|add:1 }}</span></div>
+
+      <dl class="stats">
+        <div class="stat"><dt>Total XP</dt><dd>{{ player.total_xp }}</dd></div>
+        <div class="stat"><dt>Games played</dt><dd>{{ player.games_played }}</dd></div>
+        <div class="stat"><dt>Correct answers</dt><dd>{{ player.correct_answers }}</dd></div>
+        <div class="stat"><dt>Accuracy</dt><dd>{% if player.accuracy_pct is None %}-{% else %}{{ player.accuracy_pct }}%{% endif %}</dd></div>
+        <div class="stat"><dt>Highest score</dt><dd>{{ player.highest_score }}</dd></div>
+        <div class="stat"><dt>Daily streak</dt><dd>{{ player.daily_streak }} day{{ player.daily_streak|pluralize }}</dd></div>
+        <div class="stat stat--small"><dt>Player since</dt><dd>{{ player.created_at|date:"d M Y" }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="win win--lilac">
+    <div class="win-bar"><span class="win-title">rename.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <form method="post" action="{% url 'rename' %}">
+        {% csrf_token %}
+        <label class="label" for="{{ rename_form.name.id_for_label }}">Change your player name</label>
+        {{ rename_form.name }}
+        <div class="form-row">
+          <span class="counter">2 to 20 characters</span>
+          <button type="submit" class="btn">Save name</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="win win--orange">
+    <div class="win-bar"><span class="win-title">reset.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <p class="fine-print">Progress is tied to this browser. Clearing cookies or switching devices means starting over.</p>
+      <form method="post" action="{% url 'reset_progress' %}">
+        {% csrf_token %}
+        <label class="check"><input type="checkbox" name="confirm" value="yes" required> I understand this erases my XP and stats for good.</label>
+        <button type="submit" class="btn btn--hot">Reset progress</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

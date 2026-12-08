@@ -1,0 +1,277 @@
+/* ==========================================================
+   READ THE ROOM, retro-pop design system
+   Inspired by Y2K / Windows-98 pastel windows on a pink desktop.
+   Pages are just <div class="win"> windows stacked on the desktop.
+   ========================================================== */
+
+:root {
+  /* palette */
+  --bg: #ff9db5;
+  --ink: #1d1b3a;
+  --paper: #ffffff;
+  --blue: #7fd6f5;
+  --navy: #2a4cc7;
+  --orange: #f26b2d;
+  --lilac: #b8a6f5;
+  --teal: #2fc4b2;
+  --hot: #f5256a;
+  --yellow: #ffc928;
+  --muted: #5d5a7a;
+
+  /* type */
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* shape */
+  --border: 3px solid var(--ink);
+  --radius: 10px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* white dotted pattern like the reference */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.75) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+}
+
+a { color: var(--navy); font-weight: 700; }
+
+/* ---------- decorative sparkles (pure CSS stars) ---------- */
+.sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.sparkles span {
+  position: absolute;
+  width: var(--s, 36px);
+  height: var(--s, 36px);
+  background: var(--c, #fff);
+  clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 80% 91%, 50% 70%, 20% 91%, 31% 57%, 2% 35%, 38% 35%);
+}
+.sparkles span:nth-child(1) { --c: var(--teal);   --s: 54px; top: 90px; left: 3%; }
+.sparkles span:nth-child(2) { --c: var(--hot);    --s: 28px; top: 100px; right: 22%; }
+.sparkles span:nth-child(3) { --c: #fff;          --s: 34px; top: 40%; left: 2%; }
+.sparkles span:nth-child(4) { --c: var(--yellow); --s: 46px; bottom: 6%; right: 5%; }
+.sparkles span:nth-child(5) { --c: var(--blue);   --s: 40px; top: 84px; right: 4%; }
+.sparkles span:nth-child(6) { --c: #fff;          --s: 30px; bottom: 12%; left: 6%; }
+
+/* ---------- taskbar (top nav) ---------- */
+.taskbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-bottom: var(--border);
+}
+.brand {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand b { color: var(--hot); }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav a {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: 8px;
+  background: var(--lilac);
+  box-shadow: var(--shadow-sm);
+}
+.nav a:hover { background: var(--blue); }
+.nav a[aria-current="page"] { background: var(--yellow); }
+
+/* ---------- desktop (page container) ---------- */
+.desktop {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.desktop--wide { max-width: 960px; }
+
+/* ---------- WINDOW component ---------- */
+.win {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.win-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 12px;
+  border-bottom: var(--border);
+  background: var(--blue);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+.win-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* decorative "_ o x" controls (not buttons, just styling) */
+.win-ctrl { letter-spacing: 6px; user-select: none; }
+.win-body { padding: 20px; }
+
+.win--blue   .win-bar { background: var(--blue); }
+.win--orange .win-bar { background: var(--orange); }
+.win--lilac  .win-bar { background: var(--lilac); }
+.win--teal   .win-bar { background: var(--teal); }
+.win--navy   .win-bar { background: var(--navy); color: #fff; }
+.win--pink   .win-bar { background: var(--hot); color: #fff; }
+
+/* ---------- typography ---------- */
+.h1 { font-family: var(--font-pixel); font-size: 20px; line-height: 1.5; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.pixel { font-family: var(--font-pixel); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  padding: 12px 20px;
+  color: var(--ink);
+  background: var(--lilac);
+  border: var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn:hover { background: var(--blue); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.btn:focus-visible, .nav a:focus-visible, textarea:focus-visible { outline: 4px solid var(--yellow); outline-offset: 2px; }
+.btn--hot { background: var(--hot); color: #fff; }
+.btn--hot:hover { background: #ff4d88; }
+
+/* ---------- form ---------- */
+textarea {
+  width: 100%; height: 140px; resize: vertical;
+  padding: 12px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: #fffdf5;
+  border: var(--border);
+  border-radius: 8px;
+}
+.form-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.counter { font-family: var(--font-pixel); font-size: 10px; color: var(--muted); }
+.counter.is-near { color: var(--orange); }
+
+/* ---------- emoji chips row (from the reference) ---------- */
+.vibe-row {
+  display: inline-flex; gap: 8px;
+  padding: 8px 12px; margin-bottom: 16px;
+  border: var(--border); border-radius: 10px; background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  font-size: 22px; line-height: 1;
+}
+
+/* ---------- chunky progress / confidence bar ---------- */
+.meter {
+  height: 26px; width: 100%;
+  border: var(--border); border-radius: 6px; background: #fff; padding: 3px;
+}
+.meter-fill {
+  height: 100%; width: 0; border-radius: 2px;
+  background: var(--hot);
+  /* segmented look */
+  background-image: repeating-linear-gradient(90deg, transparent 0 12px, rgba(255,255,255,.55) 12px 14px);
+  transition: width 0.8s cubic-bezier(.2,.8,.2,1);
+}
+.meter-label { display: flex; justify-content: space-between; font-family: var(--font-pixel); font-size: 10px; margin-top: 8px; }
+
+/* ---------- result window ---------- */
+.result { text-align: center; }
+.result-face { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+.result-label { font-family: var(--font-pixel); font-size: 18px; margin: 0 0 16px; }
+
+/* ---------- message / error ---------- */
+.notice { margin: 0; font-weight: 700; }
+
+/* ---------- history log ---------- */
+.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.log-item {
+  padding: 12px 14px;
+  border: var(--border); border-left-width: 10px; border-radius: 8px;
+  background: #fffdf5;
+  overflow-wrap: anywhere;
+}
+.log-item.positive { border-left-color: var(--teal); }
+.log-item.negative { border-left-color: var(--hot); }
+.log-item.neutral  { border-left-color: var(--lilac); }
+.log-meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.empty { text-align: center; color: var(--muted); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 520px) {
+  .desktop { padding: 20px 12px 48px; gap: 22px; }
+  .win-body { padding: 16px; }
+  .h1 { font-size: 16px; }
+  .brand { font-size: 11px; }
+  .nav a { font-size: 9px; padding: 7px 10px; }
+  .sparkles span:nth-child(n+4) { display: none; }
+}
+
+/* ---------- respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================
+   Step 3 additions: text inputs, flash messages, stats, danger
+   ========================================================== */
+.label { display: block; font-family: var(--font-pixel); font-size: 10px; margin-bottom: 8px; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: #fffdf5;
+  border: var(--border);
+  border-radius: 8px;
+}
+input[type="text"]:focus-visible { outline: 4px solid var(--yellow); outline-offset: 2px; }
+
+.errorlist { list-style: none; margin: 8px 0 0; padding: 8px 12px; border: var(--border); border-radius: 8px; background: var(--yellow); font-weight: 700; }
+
+.flashes { display: flex; flex-direction: column; gap: 12px; }
+.flash {
+  padding: 12px 16px; font-weight: 700;
+  background: var(--blue);
+  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.flash--success { background: var(--teal); }
+.flash--error   { background: var(--orange); }
+.flash--info    { background: var(--blue); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.stat { padding: 12px; border: var(--border); border-radius: 8px; background: #fffdf5; }
+.stat dt { font-family: var(--font-pixel); font-size: 9px; color: var(--muted); margin: 0 0 8px; }
+.stat dd { margin: 0; font-size: 22px; font-weight: 700; }
+
+.player-name { overflow-wrap: anywhere; }
+.level-chip {
+  display: inline-block; margin-bottom: 14px; padding: 6px 12px;
+  font-family: var(--font-pixel); font-size: 11px;
+  background: var(--yellow); border: var(--border); border-radius: 8px; box-shadow: var(--shadow-sm);
+}
+
+.check { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; font-weight: 700; }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--hot); flex-shrink: 0; }
+
+.fine-print { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.fine-print:last-child { margin-bottom: 0; }
+
+.stat--small dd { font-size: 16px; padding-top: 4px; }
