@@ -1,99 +1,136 @@
-#  Read The Room
+# Read the Room 💗
 
-*It's not always about what you say, sometimes it's about how you say it.*
+**Read the Room** is a retro-inspired, browser-based sentiment analysis project. It lets visitors enter a player name, submit text to see the detected sentiment and confidence, and revisit previous analyses through a history page.
 
-So, this is **Read The Room**, a little project where I'm exploring how AI can understand the sentiment behind text.
+The interface uses a playful pink background, bright accent colours, pixel-inspired headings, and desktop-window-style panels.
 
-The idea is pretty simple: you give it a piece of text, and it tries to figure out whether the sentiment is Positive, Negative, or Neutral.
+## Screenshots
 
-I'm using NLP and a RoBERTa model to make this happen, with Django handling the web application.
+### Welcome page
 
-##  What does it do?
+Visitors can choose a player name and start without creating an account or entering an email address.
 
-- Takes text as input.
-- Analyzes its sentiment.
-- Classifies it as Positive, Negative, or Neutral.
-- Uses a RoBERTa-based model for sentiment classification.
+![Read the Room welcome page](docs/images/welcome.webp)
 
-## What I'm using
+### Player profile
 
-- **Python** – because that's where most of my AI/ML experiments begin.
-- **Django** – for building the web application.
-- **NLP** – to make sense of human language.
-- **RoBERTa** – the model doing the sentiment classification.
-- **Hugging Face Transformers** – for working with the model.
+The guest profile displays the player's level, XP progress, games played, correct answers, accuracy, highest score, daily streak, and player-since date. It also provides a way to change the player name.
 
-##  Running it locally
+![Guest player profile](docs/images/profile.png)
 
-Want to try it out? Here's how to get it running.
+### Sentiment analyzer
 
-**1. Clone the repository**
+Enter text and select **Read the vibe** to view the sentiment result and the model's confidence score.
+
+![Sentiment analyzer and result](docs/images/analyzer.png)
+
+### Analysis history
+
+The history page displays recent analyses, including the submitted text, sentiment label, confidence, and date/time.
+
+![Analysis history](docs/images/history.webp)
+
+## Features
+
+- **Guest player profiles:** start with a player name; no email or password is required.
+- **Sentiment analysis:** submit text and view the predicted sentiment and confidence.
+- **Analysis history:** review recent analyses (up to the latest 50 shown on the page).
+- **Player stats:** view level, XP, and profile statistics.
+- **Rename profile:** change the guest player name from the profile page.
+- **Retro interface:** responsive, colourful styling with a nostalgic desktop-window look.
+
+> Guest progress is associated with the browser. Clearing browser cookies or using a different browser/device may mean the guest profile is not recognised there.
+
+## Tech stack
+
+- Python
+- Django
+- SQLite
+- Hugging Face Transformers
+- PyTorch
+- HTML, CSS, and JavaScript
+
+## Run locally
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sejalmankarr/read-the-room.git
-```
-
-**2. Enter the project folder**
-
-```bash
 cd read-the-room
 ```
 
-**3. Create a virtual environment**
+If you have already cloned the repository, open its folder in VS Code. The folder should contain `manage.py`.
+
+### 2. Install the dependencies
 
 ```bash
-python -m venv venv
+python -m pip install -r requirements.txt
 ```
 
-**4. Activate it (Windows)**
+### 3. Configure environment variables
 
-```bash
-venv\Scripts\activate
+Create a `.env` file in the same folder as `manage.py`. Add your own Django secret key and local development settings:
+
+```env
+DJANGO_SECRET_KEY=replace-this-with-your-own-secret-key
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 ```
 
-**5. Install the dependencies**
+Do not publish your real secret key or commit your `.env` file to GitHub.
 
-```bash
-pip install -r requirements.txt
-```
-
-**6. Run migrations**
+### 4. Apply database migrations
 
 ```bash
 python manage.py migrate
 ```
 
-**7. Start the server**
+This creates the local SQLite database tables, including the guest-player tables.
+
+### 5. Start the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Now head over to `http://127.0.0.1:8000/` and check it out!
+Open this address in your browser:
 
-##  Why did I make this?
+<http://127.0.0.1:8000/>
 
-Well, this actually started as an assignment for my NLP class. I wanted to try building something with the concepts we were learning instead of just keeping everything limited to theory.
+To stop the server, return to the terminal and press `Ctrl + C`.
 
-And that's pretty much how Read The Room happened. It was a chance to experiment with NLP, work with a pre-trained model, and get a little hands-on experience with Django.
+## Run the tests
 
-##  What's next?
+```bash
+python manage.py test
+```
 
-There are still things I'd love to experiment with:
+## Project structure
 
-- Making the analysis more detailed.
-- Exploring emotion detection beyond just positive and negative sentiment.
-- Improving the UI.
-- Trying out different NLP models.
+```text
+read-the-room/
+├── analyzer/        # Sentiment analysis app
+├── config/          # Django project settings and URL configuration
+├── players/         # Guest player profiles and player-related logic
+├── static/
+│   ├── css/         # Retro styling
+│   └── js/          # Front-end JavaScript
+├── templates/       # Shared HTML templates
+├── manage.py        # Django management command
+├── requirements.txt # Python dependencies
+└── README.md
+```
 
-Basically, there's still a lot to learn and experiment with.
+## Notes
 
-##  A little about me
+- This is a Django development setup. The `runserver` command is intended for local development, not production hosting.
+- The local database file (`db.sqlite3`) is created when migrations are applied.
+- Keep `.env`, database files containing local data, and other private files out of public commits unless you intentionally want to share them.
 
-I'm Sejal, a BTech AI/ML student who's constantly learning, experimenting, breaking things, and occasionally figuring out how to fix them.
+## Author
 
-[GitHub](https://github.com/sejalmankarr)
+Created by **Sejal Mankar**.
 
 ---
 
-**Still learning, still experimenting. Thanks for stopping by!** 🧀
+If you find a problem or have an idea for an improvement, feel free to open an issue or contribute through a pull request.
