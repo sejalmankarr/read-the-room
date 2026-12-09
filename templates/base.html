@@ -15,12 +15,11 @@
   <header class="taskbar">
     <a class="brand" href="{% url 'welcome' %}">Read<b>The</b>Room</a>
     <nav class="nav" aria-label="Main">
+      <a href="{% url 'play_hub' %}"{% if request.path|slice:":6" == "/play/" %} aria-current="page"{% endif %}>Play</a>
       <a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Analyzer</a>
       <a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>History</a>
       {% if player %}
         <a href="{% url 'profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>Lv {{ player.level }} · {{ player.name|truncatechars:14 }}</a>
-      {% else %}
-        <a href="{% url 'welcome' %}"{% if request.resolver_match.url_name == 'welcome' %} aria-current="page"{% endif %}>Play</a>
       {% endif %}
     </nav>
   </header>

@@ -22,3 +22,24 @@ def analyze_text(text):
         "label": result["label"].lower(),
         "score": round(result["score"] * 100, 1),
     }
+
+
+def analyze_text_full(text):
+    """Like analyze_text, but also returns the probability of ALL classes.
+
+    {"label": "positive", "score": 91.2,
+     "probs": {"positive": 91.2, "neutral": 6.1, "negative": 2.7}}
+
+    "score" is the model's confidence in its top label. It is NOT how strong the
+    emotion is. Used by the games to show the full probability distribution.
+    """
+    results = get_classifier()(text, truncation=True, max_length=512, top_k=None)
+    if results and isinstance(results[0], list):  # older transformers wrap the list
+        results = results[0]
+    probs = {r["label"].lower(): round(r["score"] * 100, 1) for r in results}
+    top = max(results, key=lambda r: r["score"])
+    return {
+        "label": top["label"].lower(),
+        "score": round(top["score"] * 100, 1),
+        "probs": probs,
+    }

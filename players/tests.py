@@ -80,7 +80,7 @@ class GuestFlowTests(TestCase):
 
     def test_start_creates_player_and_session(self):
         response = self.start("Sejal")
-        self.assertRedirects(response, reverse("profile"))
+        self.assertRedirects(response, reverse("play_hub"))
         self.assertEqual(GuestPlayer.objects.count(), 1)
         self.assertEqual(GuestPlayer.objects.get().name, "Sejal")
 
@@ -103,9 +103,9 @@ class GuestFlowTests(TestCase):
     def test_returning_player_is_redirected_and_not_duplicated(self):
         self.start()
         response = self.client.post(reverse("welcome"), {"name": "Another"})
-        self.assertRedirects(response, reverse("profile"))
+        self.assertRedirects(response, reverse("play_hub"))
         self.assertEqual(GuestPlayer.objects.count(), 1)
-        self.assertRedirects(self.client.get(reverse("welcome")), reverse("profile"))
+        self.assertRedirects(self.client.get(reverse("welcome")), reverse("play_hub"))
 
     def test_profile_requires_player_and_remembers_destination(self):
         response = self.client.get(reverse("profile"))
@@ -113,7 +113,7 @@ class GuestFlowTests(TestCase):
 
     def test_next_param_cannot_leave_the_site(self):
         response = self.client.post(reverse("welcome"), {"name": "Sejal", "next": "https://evil.example/x"})
-        self.assertRedirects(response, reverse("profile"))
+        self.assertRedirects(response, reverse("play_hub"))
 
     def test_next_param_allows_local_paths(self):
         response = self.client.post(reverse("welcome"), {"name": "Sejal", "next": "/analyzer/"})
@@ -124,8 +124,8 @@ class GuestFlowTests(TestCase):
         session[SESSION_KEY] = "garbage-token"
         session.save()
         response = self.client.get(reverse("profile"), follow=True)
-        self.assertEqual(response.redirect_chain[0][0], f"{reverse('welcome')}?next=%2Fprofile%2F") 
-        self.assertContains(response, "couldn&#x27;t find your saved progress")
+        self.assertEqual(response.redirect_chain[0][0], f"{reverse('welcome')}?next=%2Fprofile%2F")
+        self.assertContains(response, "saved progress (the session expired or was cleared)")
         self.assertNotIn(SESSION_KEY, self.client.session)
 
     def test_rename(self):

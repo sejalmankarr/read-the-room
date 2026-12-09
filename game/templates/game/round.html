@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Guess the Vibe | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win {% if not rnd.answered %}win--blue{% elif rnd.is_correct %}win--teal{% else %}win--pink{% endif %}">
+    <div class="win-bar"><span class="win-title">guess_the_vibe.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <div class="scorebar pixel">
+        <span>Question {{ rnd.order }} / {{ session.total_rounds }}</span>
+        <span>Score {{ session.score }}</span>
+      </div>
+      <div class="meter" role="img" aria-label="{{ progress_pct }} percent of the game answered">
+        <div class="meter-fill" data-fill="{{ progress_pct }}"></div>
+      </div>
+
+      {% if not rnd.answered %}
+        <p class="sub" style="margin-top:18px;">What's the vibe of this message?</p>
+        <blockquote class="quote">{{ rnd.question.text }}</blockquote>
+        <form method="post" action="{% url 'vibe_answer' session.pk rnd.order %}" data-busy="#thinking">
+          {% csrf_token %}
+          <div class="choices">
+            {% for c in choices %}
+              <button type="submit" name="guess" value="{{ c.value }}" class="choice choice--{{ c.value }}">
+                <span class="choice-emoji" aria-hidden="true">{{ c.emoji }}</span>{{ c.name }}
+              </button>
+            {% endfor %}
+          </div>
+        </form>
+        <p class="thinking" id="thinking" hidden>The AI is reading it... (the first answer can take a while while the model loads)</p>
+      {% else %}
+        <blockquote class="quote">{{ rnd.question.text }}</blockquote>
+        <div class="verdict {% if rnd.is_correct %}pop{% else %}shake{% endif %}">
+          {% if rnd.is_correct %}Correct! +{{ rnd.points }} pts{% else %}Not quite. +0 pts{% endif %}
+        </div>
+        <p class="explain">{{ explanation }}</p>
+
+        <div class="versus">
+          <div class="versus-col"><span class="label">You said</span><strong>{{ you.emoji }} {{ you.name }}</strong></div>
+          <div class="versus-col"><span class="label">The vibe is</span><strong>{{ truth.emoji }} {{ truth.name }}</strong></div>
+          <div class="versus-col"><span class="label">AI said</span><strong>{{ ai.emoji }} {{ ai.name }}</strong><small>{{ rnd.ai_confidence }}% sure</small></div>
+        </div>
+
+        <div class="dist" aria-label="How likely the AI thought each vibe was">
+          {% for d in distribution %}
+            <div class="dist-row">
+              <span class="dist-name">{{ d.emoji }} {{ d.name }}</span>
+              <div class="meter meter--thin"><div class="meter-fill{% if d.is_pred %} is-pred{% endif %}" data-fill="{{ d.pct|floatformat:'1u' }}"></div></div>
+              <span class="dist-pct">{{ d.pct }}%</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <p class="fine-print"><strong>Why:</strong> {{ rnd.question.note }}</p>
+        <p class="fine-print">Confidence shows how sure the model is about its label, not how strong the emotion is. The "vibe" label is a human judgement, so a few messages are debatable.</p>
+
+        <div class="actions">
+          {% if is_last %}
+            <a class="btn btn--hot" href="{% url 'vibe_results' session.pk %}">See final score</a>
+          {% else %}
+            <a class="btn btn--hot" href="{% url 'vibe_round' session.pk next_order %}">Next question</a>
+          {% endif %}
+          <a class="btn" href="{% url 'play_hub' %}">Menu</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

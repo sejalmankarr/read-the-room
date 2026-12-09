@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Beat the AI results | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win win--orange">
+    <div class="win-bar"><span class="win-title">beat_results.dat</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body result">
+      <p class="sub">Match over!</p>
+      <p class="big-score">{{ session.score }} pts</p>
+      <p class="notice">+{{ session.xp_awarded }} XP earned</p>
+      {% if capped %}
+        <p class="fine-print" style="margin-top:8px;">Daily limit reached: only +{{ session.xp_awarded }} of {{ raw_xp }} XP counted (Beat the AI gives at most {{ daily_cap }} XP a day). Come back tomorrow!</p>
+      {% endif %}
+
+      <div class="tally">
+        <span>Fooled {{ fooled }}</span>
+        <span>Confused {{ confused }}</span>
+        <span>Agreed {{ agreed }}</span>
+      </div>
+
+      {% if session.leveled_up %}
+        <p class="banner">LEVEL UP! You reached level {{ session.level_after }}.</p>
+      {% endif %}
+
+      <div class="meter" role="img" aria-label="{{ player.xp_into_level }} of {{ player.xp_for_next_level }} XP to the next level">
+        <div class="meter-fill" data-fill="{{ player.level_progress_pct }}"></div>
+      </div>
+      <div class="meter-label"><span>Level {{ player.level }}</span><span>{{ player.xp_into_level }} / {{ player.xp_for_next_level }} XP</span></div>
+
+      <div class="actions" style="justify-content:center;">
+        <form method="post" action="{% url 'beat_start' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--hot">Play again</button>
+        </form>
+        <a class="btn" href="{% url 'play_hub' %}">Menu</a>
+        <a class="btn" href="{% url 'profile' %}">Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="win win--lilac">
+    <div class="win-bar"><span class="win-title">review.log</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <ul class="log">
+        {% for r in review %}
+          <li class="log-item {% if r.outcome == 'fooled' %}ok{% elif r.outcome == 'confused' %}neutral{% else %}miss{% endif %}">
+            {{ r.order }}. {{ r.text }}
+            <div class="review-line">
+              <span>You meant: {{ r.you.emoji }} {{ r.you.name }}</span>
+              <span>AI: {{ r.ai.emoji }} {{ r.ai.name }} ({{ r.conf }}% sure)</span>
+              <span>{% if r.outcome == 'fooled' %}Fooled{% elif r.outcome == 'confused' %}Confused{% else %}Agreed{% endif %}, +{{ r.points }} pts</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Play | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win win--teal">
+    <div class="win-bar"><span class="win-title">play.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <h1 class="h1">Pick a game</h1>
+      <p class="sub">Hi {{ player.name }}! Test your vibe-reading against a real AI model.</p>
+
+      <div class="mode-card">
+        <h2 class="pixel" style="font-size:14px; margin:0 0 8px;">Guess the Vibe</h2>
+        <p class="fine-print">10 messages. Decide if each one is positive, neutral or negative, then see what the AI thought. Earn XP and try to beat the AI!</p>
+        {% if active %}
+          <p class="fine-print"><strong>Game in progress:</strong> {{ answered }} of {{ active.total_rounds }} answered.</p>
+        {% endif %}
+        <form method="post" action="{% url 'vibe_start' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--hot">{% if active %}Resume game{% else %}Start game{% endif %}</button>
+        </form>
+      </div>
+
+      <div class="mode-card" style="margin-top:16px;">
+        <h2 class="pixel" style="font-size:14px; margin:0 0 8px;">Beat the AI</h2>
+        <p class="fine-print">Write {{ beat_attempts }} sentences that could trick the AI. Pick the vibe you really mean, and see if the AI disagrees.</p>
+        <p class="fine-print">We can't verify the vibe you pick, so this mode gives at most {{ beat_cap }} XP per day.</p>
+        {% if beat_active %}
+          <p class="fine-print"><strong>Match in progress:</strong> {{ beat_done }} of {{ beat_active.total_rounds }} sentences.</p>
+        {% endif %}
+        <form method="post" action="{% url 'beat_start' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--hot">{% if beat_active %}Resume match{% else %}Start match{% endif %}</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="win win--lilac">
+    <div class="win-bar"><span class="win-title">tip.txt</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <p class="fine-print">The very first answer can take a while because the AI model has to load (and download the first time). Run <code>python manage.py warmup_model</code> once to avoid the wait.</p>
+    </div>
+  </section>
+{% endblock %}

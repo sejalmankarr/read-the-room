@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Beat the AI | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win {% if not attempt %}win--orange{% elif attempt.outcome == 'fooled' %}win--teal{% elif attempt.outcome == 'confused' %}win--lilac{% else %}win--pink{% endif %}">
+    <div class="win-bar"><span class="win-title">beat_the_ai.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <div class="scorebar pixel">
+        <span>Sentence {{ order }} / {{ session.total_rounds }}</span>
+        <span>Points {{ session.score }}</span>
+      </div>
+      <div class="meter" role="img" aria-label="{{ progress_pct }} percent of the match done">
+        <div class="meter-fill" data-fill="{{ progress_pct }}"></div>
+      </div>
+
+      {% if not attempt %}
+        <p class="sub" style="margin-top:18px;">Write a sentence that could trick the AI, like sarcasm, slang or mixed feelings. Then pick the vibe <strong>a person would really read</strong> in it.</p>
+        {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="{% url 'beat_submit' session.pk order %}" data-busy="#thinking">
+          {% csrf_token %}
+          <label class="label" for="sentence">Your sentence</label>
+          <textarea id="sentence" name="text" maxlength="{{ max_chars }}" data-counter="#char-count" placeholder="e.g. Oh great, my flight got canceled. Just what I needed." required>{{ text }}</textarea>
+          <p class="label" style="margin-top:14px;" id="intended-label">The vibe you intend</p>
+          <div class="picks" role="radiogroup" aria-labelledby="intended-label">
+            {% for c in choices %}
+              <label class="pick"><input type="radio" name="intended" value="{{ c.value }}" required{% if intended == c.value %} checked{% endif %}><span><span aria-hidden="true">{{ c.emoji }}</span> {{ c.name }}</span></label>
+            {% endfor %}
+          </div>
+          <div class="form-row">
+            <span class="counter" id="char-count">0 / {{ max_chars }}</span>
+            <button type="submit" class="btn btn--hot">Analyze</button>
+          </div>
+        </form>
+        <p class="thinking" id="thinking" hidden>The AI is reading it... (the first answer can take a while while the model loads)</p>
+        <p class="fine-print" style="margin-top:16px;">Be honest about the vibe you mean. We can't check it, so Beat the AI XP is capped each day and every sentence can only be used once.</p>
+      {% else %}
+        <blockquote class="quote">{{ attempt.text }}</blockquote>
+        <div class="verdict {% if attempt.outcome != 'agreed' %}pop{% endif %}">
+          {% if attempt.outcome == 'fooled' %}The AI was fooled! +{{ attempt.points }} pts{% elif attempt.outcome == 'confused' %}The AI wobbled. +{{ attempt.points }} pts{% else %}The AI read it right. +0 pts{% endif %}
+        </div>
+        <p class="explain">{{ explanation }}</p>
+
+        <div class="versus versus--two">
+          <div class="versus-col"><span class="label">You intended</span><strong>{{ you.emoji }} {{ you.name }}</strong></div>
+          <div class="versus-col"><span class="label">AI said</span><strong>{{ ai.emoji }} {{ ai.name }}</strong><small>{{ attempt.ai_confidence }}% sure</small></div>
+        </div>
+
+        <div class="dist" aria-label="How likely the AI thought each vibe was">
+          {% for d in distribution %}
+            <div class="dist-row">
+              <span class="dist-name">{{ d.emoji }} {{ d.name }}</span>
+              <div class="meter meter--thin"><div class="meter-fill{% if d.is_pred %} is-pred{% endif %}" data-fill="{{ d.pct|floatformat:'1u' }}"></div></div>
+              <span class="dist-pct">{{ d.pct }}%</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <p class="fine-print"><strong>The rule:</strong> the AI counts as fooled when it picks a different vibe than you intended and is at least {{ fool_confidence }}% sure. It counts as confused when it disagrees but is less sure.</p>
+        <p class="fine-print">Your intended vibe is self-reported, so this shows where the AI disagreed with you, not proof that it was wrong. Confidence is how sure the model is, not how strong the emotion is.</p>
+
+        <div class="actions">
+          {% if is_last %}
+            <a class="btn btn--hot" href="{% url 'beat_results' session.pk %}">See final score</a>
+          {% else %}
+            <a class="btn btn--hot" href="{% url 'beat_attempt' session.pk next_order %}">Next sentence</a>
+          {% endif %}
+          <a class="btn" href="{% url 'play_hub' %}">Menu</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

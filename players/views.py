@@ -23,13 +23,13 @@ def welcome(request):
     next_url = _safe_next(request)
 
     if player:  # already has a profile -> no second profile, no spam
-        return redirect(next_url or "profile")
+        return redirect(next_url or "play_hub")
 
     form = NameForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         new_player = create_player(request, form.cleaned_data["name"])
         messages.success(request, f"Welcome, {new_player.name}! Your profile is ready.")
-        return redirect(next_url or "profile")
+        return redirect(next_url or "play_hub")
 
     return render(request, "players/welcome.html", {"form": form, "next": next_url})
 

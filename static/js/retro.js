@@ -23,3 +23,16 @@ document.addEventListener("DOMContentLoaded", function () {
     update();
   });
 });
+
+// Answer forms: show "thinking" and block double-clicks while the AI runs.
+// (We add a class instead of disabling the button, because a disabled submit
+//  button would not send its value to the server.)
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("form[data-busy]").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      form.classList.add("is-busy");
+      var note = document.querySelector(form.dataset.busy);
+      if (note) note.hidden = false;
+    });
+  });
+});

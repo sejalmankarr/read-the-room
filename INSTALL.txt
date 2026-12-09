@@ -1,0 +1,30 @@
+READ THE ROOM - STEP 5 (Beat the AI)
+Cumulative: includes everything from Steps 3 and 4 plus Beat the AI.
+
+HOW TO INSTALL
+1. Unzip INTO YOUR PROJECT ROOT (the folder with manage.py). Overwrite when asked.
+2. Run:
+     python manage.py migrate
+     python manage.py makemigrations --check --dry-run
+     python manage.py test
+     python manage.py runserver
+3. Open http://127.0.0.1:8000/play/  -> Beat the AI -> Start match
+
+NEW FILES
+  game/text_rules.py                      (sentence validation, pure Python)
+  game/migrations/0002_beat_the_ai.py     (Attempt table + new mode/reason choices)
+  game/templates/game/attempt.html
+  game/templates/game/beat_results.html
+  game/tests_beat.py                      (Beat the AI tests)
+
+CHANGED FILES (overwrite your Step 4 copies)
+  game/models.py      game/scoring.py     game/services.py
+  game/views.py       game/urls.py        game/admin.py
+  game/templates/game/hub.html
+  static/css/retro.css
+
+(All other files are unchanged from Step 4 and included so the folder is complete.)
+
+If "makemigrations --check" wants to create a migration, run
+  python manage.py makemigrations game
+and keep the generated file instead of game/migrations/0002_beat_the_ai.py.

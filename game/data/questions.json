@@ -1,0 +1,317 @@
+[
+ {
+  "text": "I just got a surprise party from my friends and I'm so happy!",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Clear joy: 'so happy' plus a nice surprise."
+ },
+ {
+  "text": "The new update fixed every bug I was complaining about. Thank you, devs!",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Gratitude and relief make this clearly positive."
+ },
+ {
+  "text": "Best pizza I've had in years, the crust was perfect.",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Strong praise: 'best' and 'perfect'."
+ },
+ {
+  "text": "I finally finished my project and it turned out better than I imagined.",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "An achievement that beat expectations."
+ },
+ {
+  "text": "What a beautiful morning, the sunrise was incredible.",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Admiring words like 'beautiful' and 'incredible'."
+ },
+ {
+  "text": "My team carried me to victory and we celebrated all night!",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Winning and celebrating is clearly upbeat."
+ },
+ {
+  "text": "My phone died in the middle of the exam and I couldn't finish.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "A bad event with a bad outcome."
+ },
+ {
+  "text": "The game crashed again and I lost two hours of progress.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "'Crashed again' plus lost progress is pure frustration."
+ },
+ {
+  "text": "I waited an hour in the rain and the bus never came.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Waiting, rain and a no-show add up to annoyance."
+ },
+ {
+  "text": "This service is terrible. They ignored every complaint I sent.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Direct criticism ('terrible') and being ignored."
+ },
+ {
+  "text": "I'm so frustrated, my internet keeps dropping in every match.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "'So frustrated' says it outright."
+ },
+ {
+  "text": "The movie was boring and way too long, I almost fell asleep.",
+  "correct_label": "negative",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "'Boring' and 'too long' are classic negative review words."
+ },
+ {
+  "text": "The meeting has been moved to 3 PM on Thursday.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "Just a schedule update, no feeling attached."
+ },
+ {
+  "text": "The store opens at nine and closes at six on weekdays.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "Plain facts about opening hours."
+ },
+ {
+  "text": "I'm taking the train to the city center this afternoon.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "States a plan without any emotion."
+ },
+ {
+  "text": "The patch notes list changes to character balance and map rotation.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "Describes what is in the notes without judging them."
+ },
+ {
+  "text": "She said she would call back later.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "Reports what someone said, with no opinion."
+ },
+ {
+  "text": "The package is expected to arrive between Tuesday and Friday.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "A delivery estimate, nothing emotional."
+ },
+ {
+  "text": "Water boils at 100 degrees Celsius at sea level.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "A science fact."
+ },
+ {
+  "text": "Our class has 32 students and one teacher.",
+  "correct_label": "neutral",
+  "category": "neutral",
+  "difficulty": 2,
+  "note": "Just a count."
+ },
+ {
+  "text": "The ending was disappointing, but the soundtrack was amazing and I'd still recommend it.",
+  "correct_label": "positive",
+  "category": "mixed",
+  "difficulty": 2,
+  "note": "It starts negative but lands on a recommendation, so the overall vibe leans positive."
+ },
+ {
+  "text": "I love the idea of this game, but the controls are so frustrating that I quit.",
+  "correct_label": "negative",
+  "category": "mixed",
+  "difficulty": 2,
+  "note": "Praise first, but the outcome is quitting. The last part carries the vibe."
+ },
+ {
+  "text": "Great graphics, awful story, terrible servers, and I paid full price.",
+  "correct_label": "negative",
+  "category": "mixed",
+  "difficulty": 2,
+  "note": "One compliment buried under three complaints."
+ },
+ {
+  "text": "The first half was slow, but the final twist blew my mind!",
+  "correct_label": "positive",
+  "category": "mixed",
+  "difficulty": 2,
+  "note": "The slow start is forgiven by the excited ending."
+ },
+ {
+  "text": "Oh great, another Monday. Just what I needed.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "'Oh great' and 'just what I needed' sound happy, but the speaker is annoyed."
+ },
+ {
+  "text": "Wow, thanks for leaving me on read for three days. Really feeling the love.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "Fake thanks and fake love: the speaker is hurt."
+ },
+ {
+  "text": "Love how the game crashes right before the save point. Truly peak design.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "'Love' and 'peak design' are mocking, not praise."
+ },
+ {
+  "text": "Sure, because waiting 45 minutes for cold fries is my idea of a great evening.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "Nobody enjoys cold fries after a long wait, so this is sarcasm."
+ },
+ {
+  "text": "Fantastic, my flight got canceled. Exactly how I wanted to start my vacation.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "Positive words describing a negative situation."
+ },
+ {
+  "text": "Nice job spilling coffee on my keyboard. Real helpful.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "'Nice job' and 'helpful' are said to criticize."
+ },
+ {
+  "text": "Oh sure, I totally enjoy fixing the same bug seven times.",
+  "correct_label": "negative",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "'Totally enjoy' is irony: repeating the same fix is a chore."
+ },
+ {
+  "text": "Ugh, I'm SO annoyed that I won the giveaway. How dreadful.",
+  "correct_label": "positive",
+  "category": "sarcasm",
+  "difficulty": 3,
+  "note": "Reverse sarcasm: complaining words, but winning is good news."
+ },
+ {
+  "text": "No cap, this update slaps. The new map is fire.",
+  "correct_label": "positive",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Slaps' and 'fire' mean really good, and 'no cap' means 'no lie'."
+ },
+ {
+  "text": "Bro this lag is actually unplayable, I'm done 💀",
+  "correct_label": "negative",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "The skull emoji means 'I can't even', and the lag is a real complaint."
+ },
+ {
+  "text": "Ngl that boss fight was mid. Expected way more hype.",
+  "correct_label": "negative",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Mid' means mediocre, and 'expected way more' shows disappointment."
+ },
+ {
+  "text": "That clip had me dead 😂 sending it to everyone.",
+  "correct_label": "positive",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Had me dead' means laughing hard, so it's a happy message."
+ },
+ {
+  "text": "This soundtrack is lowkey so good, on repeat all day.",
+  "correct_label": "positive",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Lowkey' softens it, but 'so good' and 'on repeat' are praise."
+ },
+ {
+  "text": "The devs really ate with this season. W patch.",
+  "correct_label": "positive",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Ate' means did amazingly, and 'W' means a win."
+ },
+ {
+  "text": "L take. That balance change ruins the whole game.",
+  "correct_label": "negative",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'L' means a loss, and 'ruins the whole game' is a complaint."
+ },
+ {
+  "text": "Fr this queue time is cooked, I've been waiting forever.",
+  "correct_label": "negative",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Cooked' means ruined, and 'fr' means 'for real'."
+ },
+ {
+  "text": "Bro just logged on, what did I miss?",
+  "correct_label": "neutral",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "A casual question with no feeling either way."
+ },
+ {
+  "text": "Ngl I'm just chilling, nothing much going on.",
+  "correct_label": "neutral",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "Relaxed small talk, not really happy or sad."
+ },
+ {
+  "text": "Honestly the best co-op session I've had in ages, we laughed the whole time.",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "'Best' and laughing the whole time: pure fun."
+ },
+ {
+  "text": "I didn't expect much, but this cafe turned out to be a lovely surprise.",
+  "correct_label": "positive",
+  "category": "clear",
+  "difficulty": 1,
+  "note": "Low expectations beaten by a 'lovely surprise'."
+ },
+ {
+  "text": "Slay, that outfit is stunning. You're about to turn heads!",
+  "correct_label": "positive",
+  "category": "slang",
+  "difficulty": 3,
+  "note": "'Slay' is slang for doing amazing, and 'stunning' is a compliment."
+ }
+]

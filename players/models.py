@@ -1,6 +1,6 @@
 import uuid
 
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 
 from . import levels
@@ -58,13 +58,16 @@ class GuestPlayer(models.Model):
         return round(100 * self.correct_answers / self.answers_given)
 
     def reset_progress(self):
-        """Wipe all progress but keep the player (and their name).
-        Later steps (achievements, history) will clear their data here too."""
-        self.total_xp = 0
-        self.games_played = 0
-        self.answers_given = 0
-        self.correct_answers = 0
-        self.highest_score = 0
-        self.daily_streak = 0
-        self.last_played_on = None
-        self.save()
+        """Wipe ALL progress (stats, game history, XP ledger) but keep the player
+        and their name. Later steps (achievements...) will clear their data here too."""
+        with transaction.atomic():
+            self.game_sessions.all().delete()  # also deletes rounds + their XP entries
+            self.xp_transactions.all().delete()
+            self.total_xp = 0
+            self.games_played = 0
+            self.answers_given = 0
+            self.correct_answers = 0
+            self.highest_score = 0
+            self.daily_streak = 0
+            self.last_played_on = None
+            self.save()
