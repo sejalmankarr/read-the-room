@@ -1,45 +1,76 @@
 # Read the Room 💗
 
-**Read the Room** is a retro-inspired, browser-based sentiment analysis project. It lets visitors enter a player name, submit text to see the detected sentiment and confidence, and revisit previous analyses through a history page.
+**Read the Room** is a retro-inspired, browser-based sentiment analysis and mini-game project. It combines a sentiment analyzer with two AI-powered games that challenge players to understand how messages are perceived.
 
-The interface uses a playful pink background, bright accent colours, pixel-inspired headings, and desktop-window-style panels.
+The interface features a playful pink background, bright accent colours, pixel-inspired headings, and desktop-window-style panels.
 
 ## Screenshots
 
-### Welcome page
+### Play menu
 
-Visitors can choose a player name and start without creating an account or entering an email address.
+Choose between the two game modes: **Guess the Vibe** and **Beat the AI**.
 
-![Read the Room welcome page](docs/images/welcome.webp)
+![Read the Room play menu](docs/images/play-menu.webp)
 
 ### Player profile
 
-The guest profile displays the player's level, XP progress, games played, correct answers, accuracy, highest score, daily streak, and player-since date. It also provides a way to change the player name.
+The guest profile displays the player's level, XP progress, games played, correct answers, accuracy, highest score, daily streak, and player-since date. Players can also change their display name.
 
 ![Guest player profile](docs/images/profile.png)
 
-### Sentiment analyzer
+### Guess the Vibe
 
-Enter text and select **Read the vibe** to view the sentiment result and the model's confidence score.
+Play a 10-question game. Read each message and choose whether its intended sentiment is positive, neutral, or negative. After answering, compare your choice with the AI's prediction and confidence.
 
-![Sentiment analyzer and result](docs/images/analyzer.png)
+![Guess the Vibe game](docs/images/guess-the-vibe.webp)
 
-### Analysis history
+### Beat the AI
 
-The history page displays recent analyses, including the submitted text, sentiment label, confidence, and date/time.
+Try to fool the sentiment model by writing five original sentences. For each sentence, choose the vibe you genuinely intend, submit it for analysis, and see whether the AI agrees or disagrees.
 
-![Analysis history](docs/images/history.webp)
+![Beat the AI game](docs/images/beat-the-ai.webp)
+
+### Other pages
+
+The project also includes a welcome page for creating a guest profile, a standalone sentiment analyzer, and an analysis history page. The original screenshots for these pages can be kept in `docs/images/` and referenced here as they are added.
 
 ## Features
 
-- **Guest player profiles:** start with a player name; no email or password is required.
-- **Sentiment analysis:** submit text and view the predicted sentiment and confidence.
-- **Analysis history:** review recent analyses (up to the latest 50 shown on the page).
-- **Player stats:** view level, XP, and profile statistics.
-- **Rename profile:** change the guest player name from the profile page.
-- **Retro interface:** responsive, colourful styling with a nostalgic desktop-window look.
+### Guest player profiles
 
-> Guest progress is associated with the browser. Clearing browser cookies or using a different browser/device may mean the guest profile is not recognised there.
+- Start with a player name; no email address or password is required.
+- View level, XP, games played, correct answers, accuracy, highest score, daily streak, and profile creation date.
+- Rename the guest profile.
+- Guest progress is associated with the browser session/profile. Clearing browser cookies or using another browser or device may mean the profile is no longer recognised.
+
+### Sentiment analyzer
+
+- Submit text and view the model's predicted sentiment and confidence.
+- Review previous analyses in the history page.
+
+### Guess the Vibe
+
+- Play a 10-question sentiment-reading game.
+- Classify each message as **Positive**, **Neutral**, or **Negative**.
+- Reveal the AI's prediction and confidence after answering.
+- Review your results and compare your answers with the AI.
+- Earn points and XP for correct answers and game completion.
+
+### Beat the AI
+
+- Play a five-sentence challenge.
+- Write a sentence and select the vibe a person would genuinely read from it: **Positive**, **Neutral**, or **Negative**.
+- The sentiment model analyzes each sentence and reveals its prediction, confidence, and probability breakdown.
+- Outcomes are based on whether the AI's prediction differs from the player's stated intended vibe:
+  - **Fooled:** the AI disagrees with the intended vibe with at least 60% confidence — 20 points.
+  - **Confused:** the AI disagrees with less than 60% confidence — 10 points.
+  - **Agreed:** the AI matches the intended vibe — 0 points.
+- Earn XP from points, plus a completion reward.
+- This mode has a daily XP cap of 120 XP. Matches can still be played after reaching the cap, but no additional XP is awarded for the day.
+- Each sentence can only be used once per player. Inputs are validated, and scoring is handled server-side.
+- Beat the AI uses separate stats and does not change the accuracy or high score from Guess the Vibe.
+
+**Note:** The intended vibe in Beat the AI is self-reported by the player. The game measures whether the model agrees with that stated intention; it cannot independently verify what a person truly intended.
 
 ## Tech stack
 
@@ -61,15 +92,29 @@ cd read-the-room
 
 If you have already cloned the repository, open its folder in VS Code. The folder should contain `manage.py`.
 
-### 2. Install the dependencies
+### 2. Create and activate a virtual environment (Windows)
+
+```cmd
+python -m venv venv
+venv\Scripts\activate.bat
+```
+
+On macOS or Linux, use:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### 4. Configure environment variables
 
-Create a `.env` file in the same folder as `manage.py`. Add your own Django secret key and local development settings:
+If the project uses a `.env` file, create it in the same folder as `manage.py` and add your own local development settings:
 
 ```env
 DJANGO_SECRET_KEY=replace-this-with-your-own-secret-key
@@ -79,15 +124,21 @@ DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 
 Do not publish your real secret key or commit your `.env` file to GitHub.
 
-### 4. Apply database migrations
+### 5. Apply database migrations
 
 ```bash
 python manage.py migrate
 ```
 
-This creates the local SQLite database tables, including the guest-player tables.
+### 6. (Optional) Warm up the sentiment model
 
-### 5. Start the development server
+If the project provides the `warmup_model` management command, run it once to download/load the model before playing:
+
+```bash
+python manage.py warmup_model
+```
+
+### 7. Start the development server
 
 ```bash
 python manage.py runserver
@@ -105,27 +156,33 @@ To stop the server, return to the terminal and press `Ctrl + C`.
 python manage.py test
 ```
 
+The project test suite includes coverage for guest profiles, sentiment analysis, Guess the Vibe, and Beat the AI.
+
 ## Project structure
 
 ```text
 read-the-room/
-├── analyzer/        # Sentiment analysis app
-├── config/          # Django project settings and URL configuration
-├── players/         # Guest player profiles and player-related logic
+├── analyzer/          # Sentiment analyzer and analysis history
+├── config/            # Django project settings and URL configuration
+├── game/              # Guess the Vibe and Beat the AI game logic
+├── players/           # Guest player profiles and player-related logic
+├── docs/
+│   └── images/        # README screenshots
 ├── static/
-│   ├── css/         # Retro styling
-│   └── js/          # Front-end JavaScript
-├── templates/       # Shared HTML templates
-├── manage.py        # Django management command
-├── requirements.txt # Python dependencies
+│   ├── css/           # Retro styling
+│   └── js/            # Front-end JavaScript
+├── templates/         # Shared HTML templates
+├── manage.py          # Django management command
+├── requirements.txt   # Python dependencies
 └── README.md
 ```
 
 ## Notes
 
-- This is a Django development setup. The `runserver` command is intended for local development, not production hosting.
-- The local database file (`db.sqlite3`) is created when migrations are applied.
-- Keep `.env`, database files containing local data, and other private files out of public commits unless you intentionally want to share them.
+- This is a Django development setup. Django's `runserver` command is intended for local development, not production hosting.
+- The local SQLite database (`db.sqlite3`) is created when migrations are applied.
+- Keep `.env`, local database files containing personal progress, and other private files out of public commits unless you intentionally want to share them.
+- The AI's sentiment prediction is a model output and may not match how every person interprets a message.
 
 ## Author
 
