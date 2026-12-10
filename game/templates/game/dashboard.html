@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Read The Room{% endblock %}
+{% block desktop_class %} desktop--wide{% endblock %}
+
+{% block content %}
+  <div class="dash-grid">
+    <div class="dash-col">
+      <section class="win win--blue">
+        <div class="win-bar"><span class="win-title">home.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          <span class="level-chip">LEVEL {{ player.level }}</span>
+          <h1 class="h1 player-name">Welcome back, {{ player.name }}!</h1>
+          <div class="meter" role="img" aria-label="{{ player.xp_into_level }} of {{ player.xp_for_next_level }} XP to the next level">
+            <div class="meter-fill" data-fill="{{ player.level_progress_pct }}"></div>
+          </div>
+          <div class="meter-label"><span>{{ player.xp_into_level }} / {{ player.xp_for_next_level }} XP</span><span>to level {{ player.level|add:1 }}</span></div>
+
+          <dl class="stats">
+            <div class="stat"><dt>Total XP</dt><dd>{{ player.total_xp }}</dd></div>
+            <div class="stat"><dt>Day streak</dt><dd>{{ player.current_streak }}</dd></div>
+            <div class="stat"><dt>Games played</dt><dd>{{ player.games_played }}</dd></div>
+            <div class="stat"><dt>Best score</dt><dd>{{ player.highest_score }}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="win win--pink">
+        <div class="win-bar"><span class="win-title">quick_play.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          <p class="sub">Jump straight in:</p>
+          <div class="actions" style="margin-top:0;">
+            <form method="post" action="{% url 'vibe_start' %}">{% csrf_token %}<button type="submit" class="btn btn--hot">Guess the Vibe</button></form>
+            <form method="post" action="{% url 'beat_start' %}">{% csrf_token %}<button type="submit" class="btn">Beat the AI</button></form>
+            <a class="btn" href="{% url 'play_hub' %}">All games</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="win win--orange">
+        <div class="win-bar"><span class="win-title">recent_activity.log</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          {% if recent_games %}
+            <ul class="log">
+              {% for g in recent_games %}
+                <li class="log-item neutral">
+                  <a href="{{ g.url }}">{{ g.mode }}</a>: {{ g.score }} pts, +{{ g.xp }} XP
+                  <div class="log-meta">{{ g.when|timesince }} ago</div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="empty">No games yet. Hit Quick play to start!</p>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+
+    <div class="dash-col">
+      <section class="win win--teal">
+        <div class="win-bar"><span class="win-title">leaderboard.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          {% if top %}
+            <ol class="rank-list">
+              {% for r in top %}
+                <li class="{% if r.is_me %}is-me{% endif %}"><span class="rank-n">{{ r.rank }}</span><span class="rank-name">{{ r.name }}</span><span class="rank-xp">{{ r.xp }} XP</span></li>
+              {% endfor %}
+            </ol>
+          {% else %}
+            <p class="empty">Nobody is ranked yet. Finish a game to be first!</p>
+          {% endif %}
+          {% if my_rank %}
+            <p class="fine-print" style="margin-top:12px;">Your rank: <strong>#{{ my_rank }}</strong> of {{ ranked_total }}</p>
+          {% else %}
+            <p class="fine-print" style="margin-top:12px;">Finish a game to get on the board.</p>
+          {% endif %}
+          <div class="actions"><a class="btn" href="{% url 'leaderboard' %}">Full leaderboard</a></div>
+        </div>
+      </section>
+
+      <section class="win win--yellow">
+        <div class="win-bar"><span class="win-title">achievements.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          <p class="fine-print">{{ badge_count }} of {{ badge_total }} unlocked</p>
+          {% if recent_badges %}
+            <ul class="unlocks">
+              {% for b in recent_badges %}
+                <li class="unlock">
+                  <span class="unlock-icon" aria-hidden="true">{{ b.achievement.icon }}</span>
+                  <div><strong>{{ b.achievement.name }}</strong><small>{{ b.when|timesince }} ago</small></div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="empty">No badges yet. Finish a game to unlock First Guess!</p>
+          {% endif %}
+          <div class="actions"><a class="btn" href="{% url 'achievements' %}">All achievements</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}

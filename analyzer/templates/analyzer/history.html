@@ -13,7 +13,7 @@
           {% for a in analyses %}
             <li class="log-item {{ a.label }}">
               {{ a.text }}
-              <div class="log-meta">{{ a.label|title }} · {{ a.score }}% · {{ a.created_at|date:"d M Y, H:i" }}</div>
+              <div class="log-meta">{{ a.label|title }} · {{ a.score }}%{% if a.emotion %} · {{ a.emotion|title }}{% endif %} · {{ a.created_at|date:"d M Y, H:i" }}</div>
             </li>
           {% endfor %}
         </ul>

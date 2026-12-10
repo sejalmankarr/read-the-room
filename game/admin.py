@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Attempt, GameSession, Question, Round, XPTransaction
+from .models import Attempt, GameSession, PlayerAchievement, Question, Round, XPTransaction
 
 
 @admin.register(Question)
@@ -39,3 +39,9 @@ class GameSessionAdmin(admin.ModelAdmin):
 class XPTransactionAdmin(admin.ModelAdmin):
     list_display = ("player", "amount", "reason", "created_at")
     list_filter = ("reason",)
+
+
+@admin.register(PlayerAchievement)
+class PlayerAchievementAdmin(admin.ModelAdmin):
+    list_display = ("player", "code", "xp_awarded", "unlocked_at")
+    list_filter = ("code",)

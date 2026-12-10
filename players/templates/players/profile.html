@@ -19,9 +19,13 @@
         <div class="stat"><dt>Correct answers</dt><dd>{{ player.correct_answers }}</dd></div>
         <div class="stat"><dt>Accuracy</dt><dd>{% if player.accuracy_pct is None %}-{% else %}{{ player.accuracy_pct }}%{% endif %}</dd></div>
         <div class="stat"><dt>Highest score</dt><dd>{{ player.highest_score }}</dd></div>
-        <div class="stat"><dt>Daily streak</dt><dd>{{ player.daily_streak }} day{{ player.daily_streak|pluralize }}</dd></div>
+        <div class="stat"><dt>Daily streak</dt><dd>{{ player.current_streak }} day{{ player.current_streak|pluralize }}</dd></div>
         <div class="stat stat--small"><dt>Player since</dt><dd>{{ player.created_at|date:"d M Y" }}</dd></div>
       </dl>
+      <div class="actions">
+        <a class="btn" href="{% url 'achievements' %}">Achievements</a>
+        <a class="btn" href="{% url 'leaderboard' %}">Leaderboard</a>
+      </div>
     </div>
   </section>
 

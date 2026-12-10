@@ -1,30 +1,32 @@
-READ THE ROOM - STEP 5 (Beat the AI)
-Cumulative: includes everything from Steps 3 and 4 plus Beat the AI.
+READ THE ROOM - STEP 7 (emotions + confidence + word highlighting)
+Cumulative: includes Steps 3-6. No new pip packages needed.
 
 HOW TO INSTALL
 1. Unzip INTO YOUR PROJECT ROOT (the folder with manage.py). Overwrite when asked.
+   (Your existing analyzer/migrations/0001_initial.py stays; this adds 0002.)
 2. Run:
      python manage.py migrate
      python manage.py makemigrations --check --dry-run
      python manage.py test
+     python manage.py warmup_model      (downloads the ~330 MB emotion model once)
      python manage.py runserver
-3. Open http://127.0.0.1:8000/play/  -> Beat the AI -> Start match
+3. Open http://127.0.0.1:8000/analyzer/  -> keep "Deep analysis" ticked -> Read the vibe
 
 NEW FILES
-  game/text_rules.py                      (sentence validation, pure Python)
-  game/migrations/0002_beat_the_ai.py     (Attempt table + new mode/reason choices)
-  game/templates/game/attempt.html
-  game/templates/game/beat_results.html
-  game/tests_beat.py                      (Beat the AI tests)
+  analyzer/display.py        (labels/emojis, bar-chart rows)
+  analyzer/explain.py        (leave-one-word-out explanation)
+  analyzer/emotions.py       (second model: j-hartmann/emotion-english-distilroberta-base)
+  analyzer/migrations/0002_analysis_emotion.py
+  analyzer/tests_deep.py
 
-CHANGED FILES (overwrite your Step 4 copies)
-  game/models.py      game/scoring.py     game/services.py
-  game/views.py       game/urls.py        game/admin.py
-  game/templates/game/hub.html
+CHANGED FILES (overwrite your old copies)
+  analyzer/models.py  analyzer/views.py  analyzer/admin.py  analyzer/sentiment.py
+  analyzer/templates/analyzer/index.html  analyzer/templates/analyzer/history.html
+  game/management/commands/warmup_model.py   (now loads both models)
   static/css/retro.css
 
-(All other files are unchanged from Step 4 and included so the folder is complete.)
+(analyzer/tests.py is your Step 1 test file, unchanged, included for completeness.)
 
 If "makemigrations --check" wants to create a migration, run
-  python manage.py makemigrations game
-and keep the generated file instead of game/migrations/0002_beat_the_ai.py.
+  python manage.py makemigrations analyzer
+and keep the generated file instead of analyzer/migrations/0002_analysis_emotion.py.

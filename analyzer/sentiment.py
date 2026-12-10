@@ -43,3 +43,19 @@ def analyze_text_full(text):
         "score": round(top["score"] * 100, 1),
         "probs": probs,
     }
+
+
+def target_prob_fn(label):
+    """Build predict(texts) -> [probability of `label` for each text].
+
+    Used by analyzer/explain.py: all variants go through the model in one batch."""
+
+    def predict(texts):
+        results = get_classifier()(texts, truncation=True, max_length=512, top_k=None, batch_size=16)
+        probs = []
+        for r in results:
+            items = r if isinstance(r, list) else [r]
+            probs.append(next((i["score"] for i in items if i["label"].lower() == label), 0.0))
+        return probs
+
+    return predict

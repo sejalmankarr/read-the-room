@@ -1,0 +1,16 @@
+{% if unlocked %}
+  <section class="win win--yellow">
+    <div class="win-bar"><span class="win-title">achievement_unlocked.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <ul class="unlocks">
+        {% for u in unlocked %}
+          <li class="unlock pop">
+            <span class="unlock-icon" aria-hidden="true">{{ u.achievement.icon }}</span>
+            <div><strong>{{ u.achievement.name }}</strong><small>{{ u.achievement.description }}</small></div>
+            <span class="unlock-xp">+{{ u.xp }} XP</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endif %}

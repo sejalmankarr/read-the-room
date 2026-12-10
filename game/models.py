@@ -134,11 +134,13 @@ class XPTransaction(models.Model):
     class Reason(models.TextChoices):
         VIBE_SESSION = "vibe_session", "Guess the Vibe game"
         BEAT_AI_SESSION = "beat_ai_session", "Beat the AI match"
+        ACHIEVEMENT = "achievement", "Achievement"
 
     player = models.ForeignKey("players.GuestPlayer", on_delete=models.CASCADE, related_name="xp_transactions")
     session = models.ForeignKey(GameSession, null=True, blank=True, on_delete=models.CASCADE, related_name="xp_transactions")
     amount = models.PositiveIntegerField()
     reason = models.CharField(max_length=30, choices=Reason.choices)
+    detail = models.CharField(max_length=40, blank=True, default="")  # e.g. the achievement code
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -148,3 +150,25 @@ class XPTransaction(models.Model):
 
     def __str__(self):
         return f"{self.player.name} +{self.amount} XP ({self.reason})"
+
+
+class PlayerAchievement(models.Model):
+    """Records that a player unlocked an achievement (definitions: game/achievements.py).
+    The unique constraint means an achievement can never be claimed or paid twice."""
+
+    player = models.ForeignKey("players.GuestPlayer", on_delete=models.CASCADE, related_name="achievements")
+    code = models.CharField(max_length=40)
+    session = models.ForeignKey(
+        GameSession, null=True, blank=True, on_delete=models.SET_NULL, related_name="unlocked"
+    )  # the game that unlocked it
+    xp_awarded = models.PositiveSmallIntegerField(default=0)
+    unlocked_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-unlocked_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(fields=["player", "code"], name="game_player_achievement_unique"),
+        ]
+
+    def __str__(self):
+        return f"{self.player.name}: {self.code}"

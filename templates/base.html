@@ -16,6 +16,7 @@
     <a class="brand" href="{% url 'welcome' %}">Read<b>The</b>Room</a>
     <nav class="nav" aria-label="Main">
       <a href="{% url 'play_hub' %}"{% if request.path|slice:":6" == "/play/" %} aria-current="page"{% endif %}>Play</a>
+      <a href="{% url 'leaderboard' %}"{% if request.resolver_match.url_name == 'leaderboard' %} aria-current="page"{% endif %}>Ranks</a>
       <a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Analyzer</a>
       <a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>History</a>
       {% if player %}

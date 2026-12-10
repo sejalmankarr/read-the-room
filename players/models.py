@@ -57,10 +57,21 @@ class GuestPlayer(models.Model):
             return None
         return round(100 * self.correct_answers / self.answers_given)
 
+    @property
+    def current_streak(self):
+        """The streak as it stands NOW: it only counts if the player last played
+        today or yesterday (otherwise the stored daily_streak is stale)."""
+        if self.last_played_on is None:
+            return 0
+        if (timezone.localdate() - self.last_played_on).days <= 1:
+            return self.daily_streak
+        return 0
+
     def reset_progress(self):
         """Wipe ALL progress (stats, game history, XP ledger) but keep the player
         and their name. Later steps (achievements...) will clear their data here too."""
         with transaction.atomic():
+            self.achievements.all().delete()
             self.game_sessions.all().delete()  # also deletes rounds + their XP entries
             self.xp_transactions.all().delete()
             self.total_xp = 0

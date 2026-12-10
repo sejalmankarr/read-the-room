@@ -151,6 +151,7 @@ def vibe_results(request, session_id):
             "review": review,
             "beat_ai": session.correct_count > session.ai_correct_count,
             "tied_ai": session.correct_count == session.ai_correct_count,
+            "unlocked": services.unlocked_for(session),
         },
     )
 
@@ -301,5 +302,6 @@ def beat_results(request, session_id):
             "raw_xp": raw_xp,
             "capped": session.xp_awarded < raw_xp,
             "daily_cap": scoring.BEAT_DAILY_XP_CAP,
+            "unlocked": services.unlocked_for(session),
         },
     )

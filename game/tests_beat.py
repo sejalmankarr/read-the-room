@@ -1,15 +1,21 @@
 from unittest.mock import patch
 
 from django.db import IntegrityError, transaction
+from django.db.models import Sum
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from players.models import GuestPlayer
 
 from . import scoring, services, text_rules
-from .models import Attempt, GameSession, XPTransaction
+from .models import Attempt, GameSession, PlayerAchievement, XPTransaction
 
 PATCH_AI = "game.services.analyze_text_full"
+
+
+def achievement_xp(player):
+    """XP a player got from achievements (on top of what a game itself paid)."""
+    return PlayerAchievement.objects.filter(player=player).aggregate(total=Sum("xp_awarded"))["total"] or 0
 
 SENTENCES = [
     "Oh sure, because standing in line for two hours is my idea of fun.",
@@ -241,23 +247,24 @@ class BeatFinishTests(BeatBase):
         self.assertEqual(session.status, GameSession.Status.FINISHED)
         self.assertEqual(session.score, 100)
         self.assertEqual(session.xp_awarded, 105)
-        self.assertEqual((player.total_xp, player.games_played, player.daily_streak), (105, 1, 1))
+        self.assertEqual((player.total_xp - achievement_xp(player), player.games_played, player.daily_streak), (105, 1, 1))
         # self-reported results must not touch the human-labelled stats:
         self.assertEqual((player.answers_given, player.correct_answers, player.highest_score), (0, 0, 0))
         self.assertEqual(XPTransaction.objects.filter(reason="beat_ai_session").count(), 1)
 
     def test_nothing_more_counts_after_the_match_ends(self, _ai):
         session = self.play_match(self.start())
+        xp_after_match = GuestPlayer.objects.get().total_xp
         self.submit(session, 6, "A completely new sentence about something else entirely.")
         self.submit(session, 1, "Yet another brand new sentence to try right now please.")
         self.assertEqual(Attempt.objects.count(), 5)
-        self.assertEqual(GuestPlayer.objects.get().total_xp, 105)
+        self.assertEqual(GuestPlayer.objects.get().total_xp, xp_after_match)
 
     def test_daily_xp_cap(self, _ai):
         XPTransaction.objects.create(player=self.player, session=None, amount=100, reason="beat_ai_session")
         session = self.play_match(self.start())
         self.assertEqual(session.xp_awarded, 20)  # 120 cap - 100 already earned today
-        self.assertEqual(GuestPlayer.objects.get().total_xp, 20)
+        self.assertEqual(GuestPlayer.objects.get().total_xp, 20 + achievement_xp(self.player))
         page = self.client.get(reverse("beat_results", args=[session.pk]))
         self.assertContains(page, "Daily limit reached")
 

@@ -8,14 +8,14 @@ import random
 from datetime import timedelta
 
 from django.db import IntegrityError, transaction
-from django.db.models import Sum
+from django.db.models import F, Sum
 from django.utils import timezone
 
 from analyzer.sentiment import analyze_text_full
 from players.models import GuestPlayer
 
-from . import scoring
-from .models import Attempt, GameSession, Question, Round, XPTransaction
+from . import achievements, scoring
+from .models import Attempt, GameSession, PlayerAchievement, Question, Round, XPTransaction
 from .text_rules import InvalidAttempt, clean_attempt  # noqa: F401  (re-exported for views)
 
 logger = logging.getLogger(__name__)
@@ -198,6 +198,10 @@ def _finish(session):
     session.xp_awarded = xp
     session.save()
 
+    award_achievements(player, session)
+    session.level_after = player.level  # achievement XP may have raised it further
+    session.save(update_fields=["level_after"])
+
 
 # ======================================================================
 # Beat the AI
@@ -313,3 +317,64 @@ def _finish_beat(session):
     session.finished_at = timezone.now()
     session.xp_awarded = xp
     session.save()
+
+    award_achievements(player, session)
+    session.level_after = player.level  # achievement XP may have raised it further
+    session.save(update_fields=["level_after"])
+
+
+# ======================================================================
+# Achievements
+# ======================================================================
+def collect_stats(player):
+    """Every number an achievement can test, computed from the database."""
+    finished_vibe = GameSession.objects.filter(
+        player=player, mode=GameSession.Mode.VIBE, status=GameSession.Status.FINISHED
+    )
+    answered_right = Round.objects.filter(session__player=player, is_correct=True)
+    return {
+        "games_played": player.games_played,
+        "correct_answers": player.correct_answers,
+        "daily_streak": player.daily_streak,
+        "level": player.level,
+        "perfect_reads": finished_vibe.filter(correct_count=F("total_rounds")).count(),
+        "ai_beats": finished_vibe.filter(correct_count__gt=F("ai_correct_count")).count(),
+        "fooled": Attempt.objects.filter(player=player, outcome=Attempt.Outcome.FOOLED).count(),
+        "sarcasm_correct": answered_right.filter(question__category=Question.Category.SARCASM).count(),
+        "slang_correct": answered_right.filter(question__category=Question.Category.SLANG).count(),
+    }
+
+
+def award_achievements(player, session):
+    """Unlock everything newly earned and pay each reward exactly once.
+
+    Call inside the finishing transaction, with `player` locked and already updated.
+    Duplicate claims are impossible: PlayerAchievement has a unique (player, code)
+    constraint, and the XP is only paid if that row was really created.
+    """
+    for _ in range(5):  # XP from one unlock can lift the level and unlock another
+        owned = set(PlayerAchievement.objects.filter(player=player).values_list("code", flat=True))
+        earned = achievements.newly_earned(collect_stats(player), owned)
+        if not earned:
+            break
+        for a in earned:
+            try:
+                with transaction.atomic():
+                    PlayerAchievement.objects.create(player=player, code=a.code, session=session, xp_awarded=a.xp)
+            except IntegrityError:
+                continue  # already unlocked (e.g. a racing request): no second reward
+            XPTransaction.objects.create(
+                player=player, session=None, amount=a.xp, reason=XPTransaction.Reason.ACHIEVEMENT, detail=a.code
+            )
+            player.total_xp += a.xp
+        player.save(update_fields=["total_xp"])
+
+
+def unlocked_for(session):
+    """Achievements unlocked by this game (for the results screens)."""
+    items = []
+    for pa in session.unlocked.order_by("unlocked_at", "id"):
+        definition = achievements.BY_CODE.get(pa.code)
+        if definition:
+            items.append({"achievement": definition, "xp": pa.xp_awarded})
+    return items

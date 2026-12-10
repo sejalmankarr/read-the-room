@@ -80,7 +80,7 @@ class GuestFlowTests(TestCase):
 
     def test_start_creates_player_and_session(self):
         response = self.start("Sejal")
-        self.assertRedirects(response, reverse("play_hub"))
+        self.assertRedirects(response, reverse("dashboard"))
         self.assertEqual(GuestPlayer.objects.count(), 1)
         self.assertEqual(GuestPlayer.objects.get().name, "Sejal")
 
@@ -103,9 +103,9 @@ class GuestFlowTests(TestCase):
     def test_returning_player_is_redirected_and_not_duplicated(self):
         self.start()
         response = self.client.post(reverse("welcome"), {"name": "Another"})
-        self.assertRedirects(response, reverse("play_hub"))
+        self.assertRedirects(response, reverse("dashboard"))
         self.assertEqual(GuestPlayer.objects.count(), 1)
-        self.assertRedirects(self.client.get(reverse("welcome")), reverse("play_hub"))
+        self.assertRedirects(self.client.get(reverse("welcome")), reverse("dashboard"))
 
     def test_profile_requires_player_and_remembers_destination(self):
         response = self.client.get(reverse("profile"))
@@ -113,7 +113,7 @@ class GuestFlowTests(TestCase):
 
     def test_next_param_cannot_leave_the_site(self):
         response = self.client.post(reverse("welcome"), {"name": "Sejal", "next": "https://evil.example/x"})
-        self.assertRedirects(response, reverse("play_hub"))
+        self.assertRedirects(response, reverse("dashboard"))
 
     def test_next_param_allows_local_paths(self):
         response = self.client.post(reverse("welcome"), {"name": "Sejal", "next": "/analyzer/"})

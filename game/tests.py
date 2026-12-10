@@ -2,17 +2,23 @@ import json
 from datetime import date
 from unittest.mock import patch
 
+from django.db.models import Sum
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from players.models import GuestPlayer
 
 from . import scoring
-from .models import GameSession, Question, Round, XPTransaction
+from .models import GameSession, PlayerAchievement, Question, Round, XPTransaction
 from .seed import DATA_FILE, seed_questions
 
 FAKE_AI = {"label": "positive", "score": 90.0, "probs": {"positive": 90.0, "neutral": 6.0, "negative": 4.0}}
 PATCH_AI = "game.services.analyze_text_full"
+
+
+def achievement_xp(player):
+    """XP a player got from achievements (on top of what a game itself paid)."""
+    return PlayerAchievement.objects.filter(player=player).aggregate(total=Sum("xp_awarded"))["total"] or 0
 
 
 # ------------------------------------------------------------------ pure logic
@@ -249,11 +255,11 @@ class FinishingTests(GameTestBase):
         self.assertEqual(session.score, expected_score)
         self.assertEqual(session.correct_count, 10)
         self.assertEqual(session.xp_awarded, expected_score + scoring.COMPLETION_XP)
-        self.assertEqual(player.total_xp, session.xp_awarded)
+        self.assertEqual(player.total_xp, session.xp_awarded + achievement_xp(player))
         self.assertEqual((player.games_played, player.answers_given, player.correct_answers), (1, 10, 10))
         self.assertEqual(player.highest_score, expected_score)
         self.assertEqual(player.daily_streak, 1)
-        self.assertEqual(XPTransaction.objects.count(), 1)
+        self.assertEqual(XPTransaction.objects.filter(reason="vibe_session").count(), 1)
 
     def test_answering_again_after_finish_gives_no_extra_xp(self, mock_ai):
         _, session = self.start()
@@ -262,7 +268,7 @@ class FinishingTests(GameTestBase):
         for order in (1, 10):
             self.answer(session, order, "positive")
         self.assertEqual(GuestPlayer.objects.get().total_xp, xp)
-        self.assertEqual(XPTransaction.objects.count(), 1)
+        self.assertEqual(XPTransaction.objects.filter(reason="vibe_session").count(), 1)
 
     def test_database_blocks_a_second_award_for_the_same_game(self, mock_ai):
         from django.db import IntegrityError, transaction

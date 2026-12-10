@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Achievements | Read The Room{% endblock %}
+{% block desktop_class %} desktop--wide{% endblock %}
+
+{% block content %}
+  <section class="win win--yellow">
+    <div class="win-bar"><span class="win-title">achievements.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <h1 class="h1">Achievements</h1>
+      <p class="sub">{{ count }} of {{ total }} unlocked. Each one pays XP once.</p>
+      <div class="badges">
+        {% for c in cards %}
+          <article class="badge{% if not c.unlocked %} badge--locked{% endif %}">
+            <div class="badge-icon" aria-hidden="true">{{ c.a.icon }}</div>
+            <h2 class="badge-name">{{ c.a.name }}</h2>
+            <p class="badge-desc">{{ c.a.description }}</p>
+            {% if c.unlocked %}
+              <p class="badge-state">Unlocked {{ c.when|date:"d M Y" }} · +{{ c.a.xp }} XP</p>
+            {% else %}
+              <div class="meter meter--thin" role="img" aria-label="{{ c.current }} of {{ c.target }}"><div class="meter-fill" data-fill="{{ c.pct }}"></div></div>
+              <p class="badge-state">{{ c.current }} / {{ c.target }} · reward +{{ c.a.xp }} XP</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

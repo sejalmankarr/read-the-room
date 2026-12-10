@@ -363,3 +363,58 @@ form.is-busy { pointer-events: none; opacity: 0.6; }
 .alert { margin: 0 0 14px; padding: 10px 14px; font-weight: 700; background: var(--yellow); border: var(--border); border-radius: 8px; }
 .versus--two { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 520px) { .versus--two { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   Step 6 additions: dashboard, leaderboard, achievements
+   ========================================================== */
+.win--yellow .win-bar { background: var(--yellow); }
+
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.dash-col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+@media (max-width: 760px) { .dash-grid { grid-template-columns: 1fr; } }
+
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank-list li { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border: var(--border); border-radius: 8px; background: #fffdf5; }
+.rank-list li.is-me, .row--me td { background: var(--yellow); }
+.rank-n { font-family: var(--font-pixel); font-size: 11px; }
+.rank-name { font-weight: 700; overflow-wrap: anywhere; }
+.rank-xp { font-family: var(--font-pixel); font-size: 10px; }
+
+.table-wrap { overflow-x: auto; border: var(--border); border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; background: #fffdf5; min-width: 440px; }
+.table th, .table td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--ink); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table th { font-family: var(--font-pixel); font-size: 10px; background: var(--lilac); }
+.table .cell-name { font-weight: 700; overflow-wrap: anywhere; }
+
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.badge { padding: 16px; border: var(--border); border-radius: var(--radius); background: #fffdf5; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px; }
+.badge-icon { font-size: 36px; line-height: 1; }
+.badge-name { font-family: var(--font-pixel); font-size: 12px; margin: 4px 0 0; line-height: 1.5; }
+.badge-desc { margin: 0; font-size: 14px; color: var(--muted); flex-grow: 1; }
+.badge-state { margin: 4px 0 0; font-size: 13px; font-weight: 700; }
+.badge--locked { background: #eee9f2; box-shadow: none; }
+.badge--locked .badge-icon { filter: grayscale(1); opacity: 0.5; }
+
+.unlocks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.unlock { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border: var(--border); border-radius: 8px; background: #fffdf5; }
+.unlock-icon { font-size: 28px; line-height: 1; }
+.unlock small { display: block; color: var(--muted); }
+.unlock-xp { font-family: var(--font-pixel); font-size: 10px; }
+
+/* ==========================================================
+   Step 7 additions: word highlighting
+   ========================================================== */
+.hl-text { font-size: 20px; line-height: 2.1; overflow-wrap: anywhere; margin: 0 0 12px; }
+.hl { padding: 2px 4px; border-radius: 4px; }
+/* colour AND underline style, so it still works without colour vision:
+   solid underline = backs up the answer, dashed = pulls against it */
+.hl--supports { border-bottom: 3px solid var(--ink); }
+.hl--opposes  { border-bottom: 3px dashed var(--ink); }
+.hl--supports.hl--1 { background: rgba(47, 196, 178, 0.30); }
+.hl--supports.hl--2 { background: rgba(47, 196, 178, 0.60); }
+.hl--supports.hl--3 { background: rgba(47, 196, 178, 0.95); }
+.hl--opposes.hl--1  { background: rgba(245, 37, 106, 0.22); }
+.hl--opposes.hl--2  { background: rgba(245, 37, 106, 0.45); }
+.hl--opposes.hl--3  { background: rgba(245, 37, 106, 0.75); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; margin: 0 0 12px; }

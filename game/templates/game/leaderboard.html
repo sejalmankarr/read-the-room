@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard | Read The Room{% endblock %}
+
+{% block content %}
+  <section class="win win--teal">
+    <div class="win-bar"><span class="win-title">leaderboard.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+    <div class="win-body">
+      <h1 class="h1">Leaderboard</h1>
+      <p class="sub">Ranked by XP, then best score. Only players who finished a game are listed.</p>
+
+      {% if my_rank %}
+        <p class="banner">Your rank: #{{ my_rank }} of {{ ranked_total }}</p>
+      {% else %}
+        <p class="banner">Finish a game to get on the leaderboard!</p>
+      {% endif %}
+
+      {% if rows %}
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Lv</th><th scope="col">XP</th><th scope="col">Games</th><th scope="col">Best</th></tr></thead>
+            <tbody>
+              {% for r in rows %}
+                <tr class="{% if r.is_me %}row--me{% endif %}">
+                  <td>{{ r.rank }}</td><td class="cell-name">{{ r.name }}</td><td>{{ r.level }}</td><td>{{ r.xp }}</td><td>{{ r.games }}</td><td>{{ r.best }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if my_rank and not i_am_listed %}
+          <p class="fine-print" style="margin-top:12px;">You're outside the top {{ size }}. Keep playing to climb!</p>
+        {% endif %}
+      {% else %}
+        <p class="empty">Nobody is ranked yet. Finish a game to be first!</p>
+      {% endif %}
+      <div class="actions"><a class="btn btn--hot" href="{% url 'play_hub' %}">Play</a></div>
+    </div>
+  </section>
+{% endblock %}

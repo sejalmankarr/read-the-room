@@ -4,8 +4,8 @@ from .models import Analysis
 
 @admin.register(Analysis)
 class AnalysisAdmin(admin.ModelAdmin):
-    list_display = ("label", "score", "created_at", "short_text")
-    list_filter = ("label",)
+    list_display = ("label", "score", "emotion", "created_at", "short_text")
+    list_filter = ("label", "emotion")
     search_fields = ("text",)
 
     @admin.display(description="Text")

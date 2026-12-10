@@ -12,6 +12,7 @@
       <form method="post">
         {% csrf_token %}
         <textarea name="text" maxlength="1000" data-counter="#char-count" placeholder="Type or paste your text here...">{{ text|default:"" }}</textarea>
+        <label class="check"><input type="checkbox" name="deep"{% if deep %} checked{% endif %}> Deep analysis: emotions + the words that mattered (a bit slower)</label>
         <div class="form-row">
           <span class="counter" id="char-count">0 / 1000</span>
           <button type="submit" class="btn btn--hot">Read the vibe</button>
@@ -37,7 +38,72 @@
           <div class="meter-fill" data-fill="{{ result.score|floatformat:'1u' }}"></div>
         </div>
         <div class="meter-label"><span>AI confidence</span><span>{{ result.score }}% sure</span></div>
+        {% if sentiment_dist %}
+          <div class="dist" style="margin-top:18px; text-align:left;" aria-label="How likely the AI thought each vibe was">
+            {% for d in sentiment_dist %}
+              <div class="dist-row">
+                <span class="dist-name">{{ d.emoji }} {{ d.name }}</span>
+                <div class="meter meter--thin"><div class="meter-fill{% if d.is_top %} is-pred{% endif %}" data-fill="{{ d.pct|floatformat:'1u' }}"></div></div>
+                <span class="dist-pct">{{ d.pct }}%</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <p class="fine-print" style="margin-top:12px;">Confidence is how sure the AI is about its label, not how strong the feeling is.</p>
       </div>
     </section>
+
+    {% if emotions %}
+      <section class="win win--orange">
+        <div class="win-bar"><span class="win-title">emotions.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          <p class="sub">Top emotion</p>
+          <p class="h1"><span aria-hidden="true">{{ top_emotion.emoji }}</span> {{ top_emotion.name }} <small class="fine-print">{{ top_emotion.score }}% sure</small></p>
+          <div class="dist" aria-label="How likely the AI thought each emotion was">
+            {% for d in emotions %}
+              <div class="dist-row">
+                <span class="dist-name">{{ d.emoji }} {{ d.name }}</span>
+                <div class="meter meter--thin"><div class="meter-fill{% if d.is_top %} is-pred{% endif %}" data-fill="{{ d.pct|floatformat:'1u' }}"></div></div>
+                <span class="dist-pct">{{ d.pct }}%</span>
+              </div>
+            {% endfor %}
+          </div>
+          <p class="fine-print">These percentages say how likely the model thinks each label is (they add up to 100%), not how intense the emotion is. This second model is experimental: it was trained on English text and was not tuned for sarcasm or slang.</p>
+        </div>
+      </section>
+    {% elif emotion_error %}
+      <section class="win win--orange" role="status">
+        <div class="win-bar"><span class="win-title">emotions.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body"><p class="notice">{{ emotion_error }}</p></div>
+      </section>
+    {% endif %}
+
+    {% if explanation %}
+      <section class="win win--navy">
+        <div class="win-bar"><span class="win-title">key_words.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body">
+          <p class="sub">Words that moved the AI's confidence in <strong>{{ result.label|title }}</strong> ({{ explanation.base_pct }}% sure).</p>
+          <p class="hl-text">{% for w in explanation.words %}<span class="hl hl--{{ w.direction }} hl--{{ w.level }}"{% if w.level %} title="Removing this word {% if w.direction == 'supports' %}lowers{% else %}raises{% endif %} the AI's confidence by {{ w.points }} points"{% endif %}>{{ w.word }}</span> {% endfor %}</p>
+          <p class="legend"><span class="hl hl--supports hl--2">backs up the answer</span> <span class="hl hl--opposes hl--2">pulls against it</span></p>
+          {% if explanation.supports %}
+            <p class="fine-print"><strong>Backs it up most:</strong>
+              {% for w in explanation.supports %}{{ w.word }} (+{{ w.points }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+          {% endif %}
+          {% if explanation.opposes %}
+            <p class="fine-print"><strong>Pulls against it most:</strong>
+              {% for w in explanation.opposes %}{{ w.word }} (-{{ w.points }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+          {% endif %}
+          {% if not explanation.supports and not explanation.opposes %}
+            <p class="fine-print">No single word moved the AI's confidence by 3 points or more, so nothing is highlighted.</p>
+          {% endif %}
+          <p class="fine-print">How this works: we delete one word at a time and re-run the AI. A highlighted word changed its confidence by at least 3 points. This tests how the model reacts. It doesn't prove why it decided, and it can miss words that only matter together, like "not" + "good".</p>
+        </div>
+      </section>
+    {% elif explain_note %}
+      <section class="win win--navy" role="status">
+        <div class="win-bar"><span class="win-title">key_words.exe</span><span class="win-ctrl" aria-hidden="true">_ o x</span></div>
+        <div class="win-body"><p class="notice">{{ explain_note }}</p></div>
+      </section>
+    {% endif %}
   {% endif %}
 {% endblock %}
